@@ -1,0 +1,11 @@
+                ****MORGAN****
+
+# To have a logging functionality in our project, we are going to use
+    a middleware via npm morgan(a logging middleware).
+# We can write log to files, log file rotation(entire day log file per day),
+
+# It also allows us to define data we want to log.
+# It also supports Predefined Formats like combined, common, dev.
+# It should go right below cors in app.js
+
+

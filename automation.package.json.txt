@@ -1,0 +1,15 @@
+TO RUN BOTH SERVER AND CLIENT SIMULTANEOUSLY WITH ONE SCRIPT USING package.json IN PROJECT ROOT FOLDER
+======================================================================================================
+
+" # When we run an npm install package-name command ,
+  # npm will install the packages in a default directory (node_modules folder). 
+  # To install the packages into a specified directory, 
+  # we need to use the --prefix option followed by the directory path. 
+  # npm run watch --prefix server here server is the folder name present in root.
+  # npm run watch --prefix client here client is the folder name present in root.
+  # npm run Server, here Server is the script name it wants to run.
+  # npm run Client, here Client is the script name it wants to run.
+  # The '&' used in watch script between Server & Client means run both the scripts
+  # simultaneously && means run one after other that will not work in our case because
+  # the once the server starts it remains in the run mode and client script wont get 
+  # chance to be executed."
