@@ -7,5 +7,3 @@
 # It also allows us to define data we want to log.
 # It also supports Predefined Formats like combined, common, dev.
 # It should go right below cors in app.js
-
-
