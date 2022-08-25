@@ -1,4 +1,5 @@
 const {parse} = require ('csv-parse');
+const planets = require('./planets.mongo');
 const path = require ('path');
 const fs = require('fs');
 
@@ -23,8 +24,14 @@ function loadPlanetsData (){
             }))
             .on('data', (data)=>{
                 result.push(data);
-                if(isHabitablePlanet(data))
-                    habitablePlanet.push(data);
+                if(isHabitablePlanet(data)){}
+                    // habitablePlanet.push(data);
+                    // If we use create function in the loadPlanet() function, it will create the same data and add into our db each time the loadPlanet function is being called.
+                    // To avoid such situation,
+                    // insert + update = upsert {insert only if the part to be inserted doesn't already exist}
+                    // await planets.create({
+                    //     keplerName: data.kepler_name,
+                    // });
             })
             .on('error',(err)=>{
                 console.error(err);
@@ -37,7 +44,13 @@ function loadPlanetsData (){
     });
 }
 
+//You can find more about find () in mongoose docs under API section
+async function getAllPlanets(){
+    return await planets.find({});
+}
+
 module.exports = {
     planets: habitablePlanet,
-    loadPlanetsData
+    loadPlanetsData,
+    getAllPlanets,
 }

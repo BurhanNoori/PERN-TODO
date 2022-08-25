@@ -1,0 +1,90 @@
+8 Habitable Planet are found!
+8000
+Listening on port no. 8000
+8 Habitable Planet are found!
+8 Habitable Planet are found!
+8000
+8000
+Listening on port no. 8000
+Listening on port no. 8000
+8 Habitable Planet are found!
+8000
+Listening on port no. 8000
+::1 - - [20/Aug/2022:14:21:43 +0000] "GET / HTTP/1.1" 200 1002
+::1 - - [20/Aug/2022:14:21:44 +0000] "GET /static/js/main.4f8ed93b.js HTTP/1.1" 200 473715
+::1 - - [20/Aug/2022:14:21:44 +0000] "GET /sound/click.mp3 HTTP/1.1" 200 2688
+::1 - - [20/Aug/2022:14:21:44 +0000] "GET /sound/typing.mp3 HTTP/1.1" 200 5760
+::1 - - [20/Aug/2022:14:21:44 +0000] "GET /sound/abort.mp3 HTTP/1.1" 200 11548
+::1 - - [20/Aug/2022:14:21:45 +0000] "GET /sound/deploy.mp3 HTTP/1.1" 200 5376
+::1 - - [20/Aug/2022:14:21:45 +0000] "GET /sound/warning.mp3 HTTP/1.1" 200 28800
+::1 - - [20/Aug/2022:14:21:45 +0000] "GET /sound/success.mp3 HTTP/1.1" 200 98497
+::1 - - [20/Aug/2022:14:21:45 +0000] "GET /launches HTTP/1.1" 304 -
+::1 - - [20/Aug/2022:14:21:45 +0000] "GET /planets HTTP/1.1" 304 -
+::1 - - [20/Aug/2022:14:21:46 +0000] "GET /favicon.png HTTP/1.1" 200 4500
+::1 - - [20/Aug/2022:14:21:45 +0000] "GET /img/glow.png HTTP/1.1" 200 455
+::1 - - [20/Aug/2022:14:21:46 +0000] "GET /img/background-large.jpg HTTP/1.1" 200 778461
+::1 - - [20/Aug/2022:14:21:46 +0000] "GET /manifest.json HTTP/1.1" 200 306
+::1 - - [20/Aug/2022:14:22:17 +0000] "POST /launches HTTP/1.1" 201 199
+::1 - - [20/Aug/2022:14:22:17 +0000] "GET /launches HTTP/1.1" 200 404
+::1 - - [20/Aug/2022:14:22:24 +0000] "POST /launches HTTP/1.1" 201 199
+::1 - - [20/Aug/2022:14:22:24 +0000] "GET /launches HTTP/1.1" 200 404
+::1 - - [20/Aug/2022:14:25:34 +0000] "POST /launches HTTP/1.1" 201 199
+::1 - - [20/Aug/2022:14:25:34 +0000] "GET /launches HTTP/1.1" 200 404
+::1 - - [20/Aug/2022:14:25:35 +0000] "POST /launches HTTP/1.1" 201 199
+::1 - - [20/Aug/2022:14:25:35 +0000] "GET /launches HTTP/1.1" 200 604
+::1 - - [20/Aug/2022:14:25:35 +0000] "POST /launches HTTP/1.1" 201 199
+::1 - - [20/Aug/2022:14:25:36 +0000] "GET /launches HTTP/1.1" 200 804
+::1 - - [20/Aug/2022:14:25:36 +0000] "POST /launches HTTP/1.1" 201 199
+::1 - - [20/Aug/2022:14:25:37 +0000] "GET /launches HTTP/1.1" 200 1004
+::1 - - [20/Aug/2022:14:25:38 +0000] "POST /launches HTTP/1.1" 201 199
+::1 - - [20/Aug/2022:14:25:38 +0000] "GET /launches HTTP/1.1" 200 1204
+::1 - - [20/Aug/2022:14:25:38 +0000] "POST /launches HTTP/1.1" 201 199
+::1 - - [20/Aug/2022:14:25:39 +0000] "GET /launches HTTP/1.1" 200 1404
+::1 - - [20/Aug/2022:14:27:12 +0000] "GET / HTTP/1.1" 304 -
+::1 - - [20/Aug/2022:14:27:13 +0000] "GET /static/js/main.4f8ed93b.js HTTP/1.1" 304 -
+::1 - - [20/Aug/2022:14:27:13 +0000] "GET /sound/typing.mp3 HTTP/1.1" 304 -
+::1 - - [20/Aug/2022:14:27:13 +0000] "GET /sound/click.mp3 HTTP/1.1" 304 -
+::1 - - [20/Aug/2022:14:27:13 +0000] "GET /sound/deploy.mp3 HTTP/1.1" 304 -
+::1 - - [20/Aug/2022:14:27:13 +0000] "GET /sound/success.mp3 HTTP/1.1" 304 -
+::1 - - [20/Aug/2022:14:27:13 +0000] "GET /sound/abort.mp3 HTTP/1.1" 304 -
+::1 - - [20/Aug/2022:14:27:13 +0000] "GET /sound/warning.mp3 HTTP/1.1" 304 -
+::1 - - [20/Aug/2022:14:27:13 +0000] "GET /launches HTTP/1.1" 304 -
+::1 - - [20/Aug/2022:14:27:13 +0000] "GET /planets HTTP/1.1" 304 -
+::1 - - [20/Aug/2022:14:27:13 +0000] "GET /favicon.png HTTP/1.1" 304 -
+::1 - - [20/Aug/2022:14:27:13 +0000] "GET /img/background-large.jpg HTTP/1.1" 304 -
+::1 - - [20/Aug/2022:14:27:14 +0000] "GET /img/glow.png HTTP/1.1" 304 -
+::1 - - [20/Aug/2022:14:27:14 +0000] "GET /manifest.json HTTP/1.1" 304 -
+::1 - - [20/Aug/2022:14:27:25 +0000] "GET / HTTP/1.1" 304 -
+::1 - - [20/Aug/2022:14:27:25 +0000] "GET /static/js/main.4f8ed93b.js HTTP/1.1" 304 -
+::1 - - [20/Aug/2022:14:27:26 +0000] "GET /sound/click.mp3 HTTP/1.1" 304 -
+::1 - - [20/Aug/2022:14:27:26 +0000] "GET /sound/success.mp3 HTTP/1.1" 304 -
+::1 - - [20/Aug/2022:14:27:26 +0000] "GET /sound/typing.mp3 HTTP/1.1" 304 -
+::1 - - [20/Aug/2022:14:27:26 +0000] "GET /sound/abort.mp3 HTTP/1.1" 304 -
+::1 - - [20/Aug/2022:14:27:26 +0000] "GET /sound/warning.mp3 HTTP/1.1" 304 -
+::1 - - [20/Aug/2022:14:27:26 +0000] "GET /sound/deploy.mp3 HTTP/1.1" 304 -
+::1 - - [20/Aug/2022:14:27:26 +0000] "GET /launches HTTP/1.1" 200 404
+::1 - - [20/Aug/2022:14:27:26 +0000] "GET /planets HTTP/1.1" 304 -
+::1 - - [20/Aug/2022:14:27:26 +0000] "GET /img/glow.png HTTP/1.1" 304 -
+::1 - - [20/Aug/2022:14:27:26 +0000] "GET /img/background-large.jpg HTTP/1.1" 304 -
+::1 - - [20/Aug/2022:14:27:26 +0000] "GET /favicon.png HTTP/1.1" 304 -
+::1 - - [20/Aug/2022:14:27:27 +0000] "GET /manifest.json HTTP/1.1" 304 -
+::1 - - [20/Aug/2022:14:27:32 +0000] "POST /launches HTTP/1.1" 201 199
+::1 - - [20/Aug/2022:14:27:32 +0000] "GET /launches HTTP/1.1" 200 604
+::1 - - [20/Aug/2022:14:27:36 +0000] "POST /launches HTTP/1.1" 400 49
+::1 - - [20/Aug/2022:14:27:40 +0000] "GET / HTTP/1.1" 304 -
+::1 - - [20/Aug/2022:14:27:40 +0000] "GET /static/js/main.4f8ed93b.js HTTP/1.1" 304 -
+::1 - - [20/Aug/2022:14:27:40 +0000] "GET /sound/click.mp3 HTTP/1.1" 304 -
+::1 - - [20/Aug/2022:14:27:40 +0000] "GET /sound/typing.mp3 HTTP/1.1" 304 -
+::1 - - [20/Aug/2022:14:27:40 +0000] "GET /sound/success.mp3 HTTP/1.1" 304 -
+::1 - - [20/Aug/2022:14:27:40 +0000] "GET /sound/abort.mp3 HTTP/1.1" 304 -
+::1 - - [20/Aug/2022:14:27:40 +0000] "GET /sound/deploy.mp3 HTTP/1.1" 304 -
+::1 - - [20/Aug/2022:14:27:40 +0000] "GET /sound/warning.mp3 HTTP/1.1" 304 -
+::1 - - [20/Aug/2022:14:27:40 +0000] "GET /favicon.png HTTP/1.1" 304 -
+::1 - - [20/Aug/2022:14:27:40 +0000] "GET /img/background-large.jpg HTTP/1.1" 304 -
+::1 - - [20/Aug/2022:14:27:40 +0000] "GET /img/glow.png HTTP/1.1" 304 -
+::1 - - [20/Aug/2022:14:27:41 +0000] "GET /launches HTTP/1.1" 200 1404
+::1 - - [20/Aug/2022:14:27:41 +0000] "GET /planets HTTP/1.1" 304 -
+::1 - - [20/Aug/2022:14:27:41 +0000] "GET /manifest.json HTTP/1.1" 304 -
+::1 - - [20/Aug/2022:14:27:41 +0000] "GET /favicon.png HTTP/1.1" 304 -
+::1 - - [20/Aug/2022:14:27:49 +0000] "POST /launches HTTP/1.1" 201 199
+::1 - - [20/Aug/2022:14:27:49 +0000] "GET /launches HTTP/1.1" 200 404

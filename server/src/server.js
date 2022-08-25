@@ -1,6 +1,10 @@
 const app = require('./app');
 const PORT = process.env.PORT || 8000;
+
+const MONGO_URL = 'mongodb+srv://nasa-api:KSDoXt26pXZsNbN7@nasacluster.unw81kj.mongodb.net/NASA?retryWrites=true&w=majority'
+const mongoose = require('mongoose');
 const http = require('http');
+
 const {loadPlanetsData} = require('./model/planets.model');
 
 /*  Here we can use express with node http server by 
@@ -22,7 +26,34 @@ const {loadPlanetsData} = require('./model/planets.model');
 
 const server = http.createServer(app);
 
+//An EventEmitter to check wether our connection is up or not.
+
+mongoose.connection.once('open', () => console.log('MongoDB Connection is ready.')) //once for explicitly using this function only first time.
+mongoose.connection.on('error',(err)=> console.error(err));
+
 async function startServer(){
+    
+    /* await mongoose.connect(MONGO_URL, {
+        * 4 parameters to pass to connect function otherwise we get deprecated error. These options 
+        * are available in the mongoDB driver that mongoose uses to connect with our database.
+        * The mongoDB driver is the official API that node uses to talk to mongo databases.
+
+        useNewUrlParser: true, //determines how mongoose parse connection string set to MONGO_URL
+        useFindAndModify: false, //disables the outdated way of updating mongo data using findAndModify function
+        useCreateIndex: true, //CreateIndex function will be used rather than older ensureIndex function
+        useUnifiedTopology: true //mongoose will use the updated way to talking to mongo cluster
+
+     });
+
+    
+     * For Mongoose version 6 and Higher you can save above lines of code
+     * Instead of connecting as above, now you can only need to pass in the URL, for eg.
+     * Becuase in the version 6 and higher the 4 parameters are already taken care by driver itself.
+     * 
+     * 
+     */
+    await mongoose.connect(MONGO_URL);
+
     await loadPlanetsData();
     server.listen(PORT, ()=>{
             console.log(`Listening on port no. ${PORT}`)

@@ -1,4 +1,4 @@
-TO RUN BOTH SERVER AND CLIENT SIMULTANEOUSLY WITH ONE SCRIPT USING package.json IN PROJECT ROOT FOLDER
+ TO RUN BOTH SERVER AND CLIENT SIMULTANEOUSLY WITH ONE SCRIPT USING package.json IN PROJECT ROOT FOLDER
 ======================================================================================================
 
 " # When we run an npm install package-name command ,
