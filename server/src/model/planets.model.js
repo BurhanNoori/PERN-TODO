@@ -3,8 +3,8 @@ const planets = require('./planets.mongo');
 const path = require ('path');
 const fs = require('fs');
 
-const result = [];
-const habitablePlanet = [];
+
+
 
 //To find Habitable planets like earth we have some scientific parameters that should be met.
 function loadPlanetsData (){
@@ -23,22 +23,26 @@ function loadPlanetsData (){
                 columns : true     //to tell the parse() store data as key-value pair in array rather than just value
             }))
             .on('data', (data)=>{
-                result.push(data);
-                if(isHabitablePlanet(data)){}
+               
+                if(isHabitablePlanet(data)){
                     // habitablePlanet.push(data);
                     // If we use create function in the loadPlanet() function, it will create the same data and add into our db each time the loadPlanet function is being called.
                     // To avoid such situation,
-                    // insert + update = upsert {insert only if the part to be inserted doesn't already exist}
+                    // insert + update = upsert {insert only if the part to be inserted doesn't already exist and if exist then it update the document with whatever you pass in it}
                     // await planets.create({
                     //     keplerName: data.kepler_name,
                     // });
+                
+                    savePlanet(data);
+                }
             })
             .on('error',(err)=>{
                 console.error(err);
                 reject();
             })
-            .on('end', ()=>{
-                console.log(`${habitablePlanet.length} Habitable Planet are found!`);
+            .on('end', async ()=>{
+                const countPlanetsFound = (await getAllPlanets()).length;
+                console.log(`${countPlanetsFound} Habitable Planet are found!`);
                 resolve();
             });
     });
@@ -49,8 +53,22 @@ async function getAllPlanets(){
     return await planets.find({});
 }
 
+async function savePlanet(data){  
+    try{
+
+        await planets.updateOne({
+            keplerName: data.kepler_name,
+            }, {
+            keplerName: data.kepler_name,
+            }, {
+            upsert: true,
+        });
+    } catch (err) {
+        console.error(`Could not save the planet into db ${err}`);
+    }
+
+}
 module.exports = {
-    planets: habitablePlanet,
     loadPlanetsData,
     getAllPlanets,
 }
