@@ -50,7 +50,10 @@ function loadPlanetsData (){
 
 //You can find more about find () in mongoose docs under API section
 async function getAllPlanets(){
-    return await planets.find({});
+    //return await planets.find({}); // to get the entire object as it is stored in the database.
+    return await planets.find({},{
+        '_id': 0 , '__v': 0                     //The second arg in the find () is projection which tells that we want to avoid key name _id and __v in our response.
+    })
 }
 
 async function savePlanet(data){  

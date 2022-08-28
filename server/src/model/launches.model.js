@@ -1,45 +1,50 @@
-//const launches = require('./launches.mongo');
-const launches = new Map();
 
+const launches = require('./launches.mongo');
+const planets = require('./planets.mongo');
+const DEFAULT_FLIGHT_NUMBER = 100;
 
-//flightNumber is a unique identifier and can be handled at the server side instead of the client side.
-//and we are also going to handle customer, upcoming and success from the server side.
+async function getLatestFlightNumber(){
+    const latestLaunch = await launches.findOne().sort('-flightNumber'); //If we remove - the result will be sorted in the descending order of the filght number and find one return th first record
 
-let latestFlightNumber = 100;
-
-const launch = {
-    flightNumber: 100,
-    mission: 'Kepler Exploration',
-    rocket: 'Explorer IS1',
-    launchDate: new Date('December 27, 2030'),
-    target: 'Kepler-442 b',
-    customers: ['DF', 'ISRO', 'NASA'],
-    upcoming: true,
-    success: true,
-};
-
-launches.set(launch.flightNumber, launch);
-
-function getAllLaunches(){
-    return Array.from(launches.values());
+    if(!latestLaunch) return DEFAULT_FLIGHT_NUMBER;
+    return latestLaunch.flightNumber;
 }
+
+async function getAllLaunches(){
+    return await launches.find({},{'_id':0,'__v':0});
+}
+
+
+async function saveLaunch(launch){
+    const planet = await planets.findOne({
+        keplerName: launch.target, 
+    });
+    console.log(planet);
+    if(!planet) throw new Error('No matching planet found');
+    
+    
+    await launches.updateOne({flightNumber: launch.flightNumber}, launch, {upsert: true});
+
+}
+
 
 //For post request to add each object in the map.
 //Object.assign() an inbuilt function is used to append each launches with flightNumber, customer, upcoming and success.
-function addNewLaunch(launch){
-    latestFlightNumber++;
-    launches.set(latestFlightNumber, Object.assign(launch, {
-        flightNumber: latestFlightNumber,
-        customers: ['DF', 'ISRO', 'NASA'],
+
+
+
+async function scheduleNewLaunch(launch){
+    const newFlightNumber = await getLatestFlightNumber() + 1;
+
+    const newLaunch = Object.assign(launch,{
+        flightNumber: newFlightNumber,
         upcoming: true,
         success: true,
-    }));
-}
+        customers: ['DF', 'NASA', 'ISRO'],
+    });
 
-function existWithLaunchId(launchId) {
-    return launches.has(launchId);
+    await saveLaunch(newLaunch);
 }
-
 
 function abortLaunch(flightNumber){
     //Insted of delete a launch we change its porperties like upcoming and success.
@@ -52,7 +57,6 @@ function abortLaunch(flightNumber){
 
 module.exports = {
     getAllLaunches,
+    scheduleNewLaunch,
     abortLaunch,
-    existWithLaunchId,
-    addNewLaunch,
 }

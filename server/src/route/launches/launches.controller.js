@@ -1,4 +1,4 @@
-const {getAllLaunches, addNewLaunch, abortLaunch, existWithLaunchId} = require('../../model/launches.model');
+const {getAllLaunches, scheduleNewLaunch, abortLaunch} = require('../../model/launches.model');
 
 
 /**
@@ -7,32 +7,22 @@ const {getAllLaunches, addNewLaunch, abortLaunch, existWithLaunchId} = require('
  * launches.values() returns a javascript object which cannot be converted into json.
  * Therefore Array.from() is used to convert the data to array of objects(values) which can be easily converted to json by json().
  */
-function httpGetAllLaunches(req, res){
-    return res.status(200).json(getAllLaunches());
+async function httpGetAllLaunches(req, res){
+    return res.status(200).json(await getAllLaunches());
 }
 
-function httpAddNewLaunch(req, res){
+async function httpSaveLaunch(req, res){
     const launch = req.body;
-//The json body of POST request constains date as string Instead of a date object,
-//Inorder to convert the string into a date object we use new Date(launch.launchDate) and then add it into the launches Map.
-//But we also need to validate the string value of launchDate because an new Date(invalid string) returns Invalid Date string.
-
-    if(!launch.mission || !launch.rocket || !launch.launchDate || !launch.target){
-        return res.status(400).json({
-            error: "Missing required Launch Parameter(s)."
-        });
+    if(!launch.mission || !launch.rocket || !launch.target || !launch.launchDate) return res.status(403).json('Input data missing');
+    try{
+        await scheduleNewLaunch(launch);
+        return res.status(201).json(launch);
+    } catch(err){
+        console.error(err);
+        return res.status(404).json(err);
     }
-    
-    launch.launchDate = new Date(launch.launchDate);
-    
-    if(isNaN(launch.launchDate)){
-        return res.status(400).json({
-            error: "Invalid Date"
-        })
-    }
-    addNewLaunch(launch);
 
-    return res.status(201).json(launch);
+
 }
 
 
@@ -58,7 +48,7 @@ function httpAbortLaunch(req, res){
 
 module.exports = {
     httpGetAllLaunches,
-    httpAddNewLaunch,
+    httpSaveLaunch,
     httpAbortLaunch,
 }
 
