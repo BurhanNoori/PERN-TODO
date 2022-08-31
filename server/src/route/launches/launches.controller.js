@@ -25,6 +25,10 @@ async function httpSaveLaunch(req, res){
 
 }
 
+async function existWithLaunchId(launchID){
+    return (await getAllLaunches()).find((launch)=> launch.flightNumber === launchID);
+}
+
 
 function httpAbortLaunch(req, res){
 

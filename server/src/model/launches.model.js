@@ -46,12 +46,15 @@ async function scheduleNewLaunch(launch){
     await saveLaunch(newLaunch);
 }
 
-function abortLaunch(flightNumber){
+async function abortLaunch(flightNumber){
     //Insted of delete a launch we change its porperties like upcoming and success.
     //launches.delete(flightNumber);
-    const aborted = launches.get(flightNumber);
-    aborted.success = false;
-    aborted.upcoming = false;
+    const aborted = await launches.findOneAndUpdate({flightNumber: flightNumber}, {
+        success: false,
+        upcoming: false,
+    }, {
+        upsert: false,
+    });
     return aborted;
 }
 
