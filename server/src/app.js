@@ -4,7 +4,7 @@ const morgan = require('morgan');
 const app = express();
 const path = require('path');
 const api = require('./route/api');
-console.log(api);
+
 app.use(cors({
     origin: 'http://localhost:3000'
     })
@@ -15,7 +15,7 @@ app.use(express.json());
 app.use(express.static(path.join(__dirname, '..','public')));
 
 //versioning of api.
-app.use(api); 
+app.use('/v1', api); 
 
 
 //Now incase if you also want to relaunch a new version of api you can do by:
