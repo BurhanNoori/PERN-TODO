@@ -1,7 +1,50 @@
 
 const launches = require('./launches.mongo');
 const planets = require('./planets.mongo');
+const axios = require('axios');
 const DEFAULT_FLIGHT_NUMBER = 100;
+
+
+// a data model eg. of our launches
+const launch = {
+    flightNumber: 100, //going to map with flight_number getting in response from SPACEX_API_URL
+    mission: 'Kepler Exploration X', //going to map with name 
+    rocket: 'Explorer IS1', // going to map with rocket.name
+    launchDate: new Date('December 27, 2030'), // date_local
+    target: 'Kepler-442 b', //not available
+    customers: ['DF', 'ISRO', 'NASA'], //payloads.customers for each payload
+    upcoming: true, //upcoming
+    success: true, //success
+}
+
+
+
+
+const SPACEX_API_URL = 'https://api.spacexdata.com/v4/launches/query'; //trying to fetch launches data from this API endpoint.
+async function loadLaunchesData(){
+    console.log('Downloading data from SPACEX API...')
+    //This is what we call running search queries in the api like in the query endpoint we get to the different endpoints like rocket and payloads and fetching specific data according to our requirement like name and customers.
+    const response = await axios.post(SPACEX_API_URL, {
+        query:{}, //it is the endpoint
+        options: {
+            populate: [ // it helps to extract and populate specific data (eg.name and customers) from different endpoints (eg path:{rocket and payload})
+                {
+                    path: 'rocket',
+                    select: {
+                        'name': 1,
+                    }
+                },
+                {
+                    path: 'payloads',
+                    select: {
+                        'customers': 1,  // 1 means true
+                    }
+                }
+            ]
+        }
+
+    })
+}
 
 async function getLatestFlightNumber(){
     const latestLaunch = await launches.findOne().sort('-flightNumber'); //If we remove - the result will be sorted in the descending order of the filght number and find one return th first record
@@ -9,6 +52,7 @@ async function getLatestFlightNumber(){
     if(!latestLaunch) return DEFAULT_FLIGHT_NUMBER;
     return latestLaunch.flightNumber;
 }
+
 
 async function getAllLaunches(){
     return await launches.find({},{'_id':0,'__v':0});
@@ -59,6 +103,7 @@ async function abortLaunch(flightNumber){
 }
 
 module.exports = {
+    loadLaunchesData,
     getAllLaunches,
     scheduleNewLaunch,
     abortLaunch,

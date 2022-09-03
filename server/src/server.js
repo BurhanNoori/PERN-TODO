@@ -6,7 +6,7 @@ const mongoose = require('mongoose');
 const http = require('http');
 
 const {loadPlanetsData} = require('./model/planets.model');
-
+const {loadLauchesData} = require('./model/lauches.model');
 /*  Here we can use express with node http server by 
     just passing the app in http.createServer().
     The advantage of creating the server in this way is
@@ -55,6 +55,10 @@ async function startServer(){
     await mongoose.connect(MONGO_URL);
 
     await loadPlanetsData();
+    
+    //loading launchesData from SpaceXAPI so that we can have missions, customer names, flightnumber and rockets as a response from the spacex api present before our page loads. 
+    await loadLauchesData(); 
+
     server.listen(PORT, ()=>{
             console.log(`Listening on port no. ${PORT}`)
         });
