@@ -8,6 +8,7 @@ const {getAllLaunches, scheduleNewLaunch, abortLaunch} = require('../../model/la
  * Therefore Array.from() is used to convert the data to array of objects(values) which can be easily converted to json by json().
  */
 async function httpGetAllLaunches(req, res){
+    console.log(req);
     return res.status(200).json(await getAllLaunches());
 }
 

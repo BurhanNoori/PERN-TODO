@@ -22,7 +22,7 @@ const launchesSchema = new mongoose.Schema({
     },
     target: {
         type: String,
-        required: true,
+        //required: true, not required when we populate data of launches from spacex api to our frontend.
     },
     customers: [ String ],
     upcoming: {

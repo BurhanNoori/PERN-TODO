@@ -7,6 +7,8 @@ async function httpGetPlanets() {
   // Load planets and return as JSON.
 
   const response =  await fetch(`${API_URL}/planets`)
+  console.log(response);
+  console.log(`${API_URL}`);
     return await response.json();
 
   //If we send request from our front-end we will recieve a CORS error
@@ -19,6 +21,7 @@ async function httpGetLaunches() {
   // TODO: Once API is ready.
   // Load launches, sort by flight number, and return as JSON.
   const response = await fetch(`${API_URL}/launches`);
+  console.log(response);
   const fetchedLaunches = await response.json();
   // Here we are trying to sort the data in ascending order of the flight numbers.
   return fetchedLaunches.sort((a,b)=>{
@@ -32,6 +35,7 @@ async function httpSubmitLaunch(launch) {
   // The result of this function  (response.ok )is used to change the setPendingLaunch state (and success parameter in useLaunch.js to true or false)
   // But if the entire request fails due to server not responding for eg. network is down or cors issue in such cases the response.ok will not set to false.
   // And fetch function will throw an error that we need to catch it.
+
   try {
     return await fetch(`${API_URL}/launches`, {
       method: "post",

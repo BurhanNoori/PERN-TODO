@@ -21,7 +21,19 @@ const launch = {
 
 
 const SPACEX_API_URL = 'https://api.spacexdata.com/v4/launches/query'; //trying to fetch launches data from this API endpoint.
-async function loadLaunchesData(){
+
+async function findLaunchInDatabase(filter){
+    //TODO: To search for the filter(object) in the database,
+    return await launches.findOne(filter);
+}
+
+async function existsLaunchWithId(launchId){
+    return await findLaunch({
+        flightName: launchId,
+    });
+}
+
+async function populateData(){
     console.log('Downloading data from SPACEX API...')
     //This is what we call running search queries in the api like in the query endpoint we get to the different endpoints like rocket and payloads and fetching specific data according to our requirement like name and customers.
     const response = await axios.post(SPACEX_API_URL, {
@@ -45,6 +57,11 @@ async function loadLaunchesData(){
         }
 
     });
+
+    if(response.status !== 200){
+        console.error('Problem in downloading launches from the spacex api server');
+        throw new Error('Launch Data download failed'); //throwing an error will terminate the further execution of the function.
+    }
 
     const launchDocs = response.data.docs; //the axios fn stores the response body in response.data
 
@@ -72,12 +89,29 @@ async function loadLaunchesData(){
             success: launchDoc['success'],
 
         }
-        console.log(`${launch.flightNumber} ${launch.customers}`);
+        console.log(`${launch.flightNumber} ${launch.mission} ${launch.rocket} ${launch.customers}`);
+        //TODO: populate data from spacex api 
+        await saveLaunch(launch);
     }
+
+}
+
+async function loadLaunchesData(){
+
+   const launch = await findLaunchInDatabase({
+        flightNumber: 1,
+        mission: 'FalconSat',
+        rocket: 'Falcon 1'
+    });
+   if(launch){
+        console.log('Launch data already loaded (exists in database)!');
+   } else{
+        await populateData();
+   }
 }
 
 async function getLatestFlightNumber(){
-    const latestLaunch = await launches.findOne().sort('-flightNumber'); //If we remove - the result will be sorted in the descending order of the filght number and find one return th first record
+    const latestLaunch = await launches.findOne().sort('-flightNumber'); //If we remove '-' the result will be sorted in the descending order of the filght number and find one return th first record
 
     if(!latestLaunch) return DEFAULT_FLIGHT_NUMBER;
     return latestLaunch.flightNumber;
@@ -85,16 +119,12 @@ async function getLatestFlightNumber(){
 
 
 async function getAllLaunches(){
-    return await launches.find({},{'_id':0,'__v':0});
+     return await launches.find({},{'_id':0,'__v':0});
 }
 
 
 async function saveLaunch(launch){
-    const planet = await planets.findOne({
-        keplerName: launch.target, 
-    });
-    console.log(planet);
-    if(!planet) throw new Error('No matching planet found');
+    // planet validation not required if the launches are fetched from spacex api thus shifted it to the scheduleNewLaunch().
     
     
     await launches.updateOne({flightNumber: launch.flightNumber}, launch, {upsert: true});
@@ -108,6 +138,15 @@ async function saveLaunch(launch){
 
 
 async function scheduleNewLaunch(launch){
+    
+    //validation to launch going to be scheduled must have a valid planet.
+    const planet = await planets.findOne({
+        keplerName: launch.target, 
+    });
+    console.log(planet);
+    if(!planet) throw new Error('No matching planet found');
+    
+
     const newFlightNumber = await getLatestFlightNumber() + 1;
 
     const newLaunch = Object.assign(launch,{
