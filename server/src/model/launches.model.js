@@ -27,6 +27,7 @@ async function loadLaunchesData(){
     const response = await axios.post(SPACEX_API_URL, {
         query:{}, //it is the endpoint
         options: {
+            pagination: false, //most of the APIs are paginated to server only a page to customer otherwise it will take a long time to load the all data in once. By pagination : false we wants to load entire data in once.
             populate: [ // it helps to extract and populate specific data (eg.name and customers) from different endpoints (eg path:{rocket and payload})
                 {
                     path: 'rocket',
