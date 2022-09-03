@@ -43,7 +43,36 @@ async function loadLaunchesData(){
             ]
         }
 
-    })
+    });
+
+    const launchDocs = response.data.docs; //the axios fn stores the response body in response.data
+
+    
+    
+    for(const launchDoc of launchDocs){
+        //The challenge is to fetch data of customer for payloads endpoint to do it:
+        const payloads = launchDoc['payloads'];    
+        //console.log('payloads', payloads);
+        /* 
+        the flatMap function removes the array inside arrray.
+        [[1,5,6],[2,7,3],[3]].flatMap(n=>n);
+        result => [1, 5, 6, 2, 7, 3, 3]
+        */
+        const customers = payloads.flatMap(payload => payload['customers']);
+        
+        //console.log('customers', customers);
+        const launch = {
+            flightNumber: launchDoc.flight_number,
+            mission: launchDoc['name'],
+            rocket: launchDoc['rocket']['name'],
+            launchDate: launchDoc['date_local'],
+            customers,
+            upcoming: launchDoc['upcoming'],
+            success: launchDoc['success'],
+
+        }
+        console.log(`${launch.flightNumber} ${launch.customers}`);
+    }
 }
 
 async function getLatestFlightNumber(){
