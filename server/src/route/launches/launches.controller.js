@@ -1,5 +1,5 @@
 const {getAllLaunches, scheduleNewLaunch, abortLaunch} = require('../../model/launches.model');
-
+const {getPagination} = require('../../services/query');
 
 /**
  * This function is used to list all the launches data on the project Launch page. 
@@ -9,7 +9,8 @@ const {getAllLaunches, scheduleNewLaunch, abortLaunch} = require('../../model/la
  */
 async function httpGetAllLaunches(req, res){
     console.log(req);
-    return res.status(200).json(await getAllLaunches());
+    const {skip, limit} = getPagination(req.query);
+    return res.status(200).json(await getAllLaunches(skip, limit));
 }
 
 async function httpSaveLaunch(req, res){
