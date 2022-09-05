@@ -8,7 +8,6 @@ const {getPagination} = require('../../services/query');
  * Therefore Array.from() is used to convert the data to array of objects(values) which can be easily converted to json by json().
  */
 async function httpGetAllLaunches(req, res){
-    console.log(req);
     const {skip, limit} = getPagination(req.query);
     return res.status(200).json(await getAllLaunches(skip, limit));
 }
