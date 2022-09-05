@@ -1,10 +1,13 @@
 const app = require('./app');
+
+require('dotenv').config();
+
 const PORT = process.env.PORT || 8000;
 
-const MONGO_URL = 'mongodb+srv://nasa-api:KSDoXt26pXZsNbN7@nasacluster.unw81kj.mongodb.net/NASA?retryWrites=true&w=majority'
-const mongoose = require('mongoose');
-const http = require('http');
 
+
+const http = require('http');
+const {mongoConnect}= require('./services/mongo');
 const {loadPlanetsData} = require('./model/planets.model');
 const {loadLaunchesData} = require('./model/launches.model');
 /*  Here we can use express with node http server by 
@@ -26,10 +29,6 @@ const {loadLaunchesData} = require('./model/launches.model');
 
 const server = http.createServer(app);
 
-//An EventEmitter to check wether our connection is up or not.
-
-mongoose.connection.once('open', () => console.log('MongoDB Connection is ready.')) //once for explicitly using this function only first time.
-mongoose.connection.on('error',(err)=> console.error(err));
 
 async function startServer(){
     
@@ -52,8 +51,8 @@ async function startServer(){
      * 
      * 
      */
-    await mongoose.connect(MONGO_URL);
-
+    
+    await mongoConnect();
     await loadPlanetsData();
     
     //loading launchesData from SpaceXAPI so that we can have missions, customer names, flightnumber and rockets as a response from the spacex api present before our page loads. 
