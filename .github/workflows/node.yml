@@ -13,7 +13,7 @@ jobs:
         uses: actions/setup-node@v2
         with:
           node-version: 16
-      - run: rm -rf ./client/node_modules --prefix client
+      - run: rm -rf ./client/node_modules
       - run: rm -rf ./client/package-lock.json
       - run: npm install
       - run: npm run build --prefix client
