@@ -7,7 +7,8 @@
     "Server": "npm run watch --prefix server",
     "Client": "npm start --prefix client",
     "watch": "npm run Server & npm run Client",
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test1": "echo \"Error: no test specified\" && exit 1",
+    "test": "npm run test --passWithNoTests",
     "build": "npm run build --prefix client",
     "deploy": "npm run build && npm run Server",
     "deploy-cluster": "npm run build && npm run cluster --prefix server"
