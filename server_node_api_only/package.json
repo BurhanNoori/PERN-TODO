@@ -4,7 +4,8 @@
   "description": "NASA Mission Control API",
   "main": "src/server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test1": "echo \"Error: no test specified\" && exit 1",
+    "test": "npm run test --passWithNoTests",
     "watch": "nodemon src/server.js",
     "start": "set PORT=5000&& node src/server.js",
     "cluster": "pm2 start src/server.js -l src/log.txt -i max"
