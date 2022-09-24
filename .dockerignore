@@ -1,0 +1,8 @@
+# file we wants to exclude in our docker image
+
+*/node_modules
+
+.git
+
+server/public
+
