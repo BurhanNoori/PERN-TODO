@@ -4,6 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "install-server": "npm install --prefix server",
+    "install-client": "npm install --prefix client",
+    "install": "npm run install-server && npm run install-client",
     "Server": "npm run watch --prefix server",
     "Client": "npm start --prefix client",
     "watch": "npm run Server & npm run Client",

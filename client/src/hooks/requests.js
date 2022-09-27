@@ -1,5 +1,6 @@
-const API_URL = 'http://localhost:8000/v1';
-
+//const API_URL = 'http://localhost:8000/v1'; 
+//when deploying the application on cloud using docker container we need to remove localhost :8000 as in API_URL
+const API_URL = 'v1';
 
 
 async function httpGetPlanets() {
